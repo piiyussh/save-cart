@@ -1,38 +1,152 @@
-.App {
-  text-align: center;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body{
+  background:#f4f4f4;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+/* NAVBAR */
+.navbar{
+  background:black;
+  color:white;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:relative;
+}
+
+.logo{
+  font-size:20px;
+  font-weight:bold;
+}
+
+/* Cart */
+.cart{
+  position:relative;
+  cursor:pointer;
+  font-size:20px;
+}
+
+.cart-count{
+  position:absolute;
+  top:-8px;
+  right:-10px;
+  background:red;
+  color:white;
+  font-size:12px;
+  padding:3px 7px;
+  border-radius:50%;
+}
+
+.right-section{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+/* Menu Links */
+.nav-links{
+  list-style:none;
+  position:absolute;
+  top:60px;
+  left:0;
+  width:100%;
+  background:black;
+  display:none;
+  flex-direction:column;
+  text-align:center;
+}
+
+.nav-links li{
+  padding:15px 0;
+  border-top:1px solid #333;
+}
+
+.nav-links a{
+  color:white;
+  text-decoration:none;
+}
+
+.nav-links.active{
+  display:flex;
+}
+
+.menu{
+  font-size:24px;
+  cursor:pointer;
+}
+
+/* DESKTOP */
+@media(min-width:768px){
+
+  .nav-links{
+    position:static;
+    display:flex;
+    flex-direction:row;
+    width:auto;
+    background:none;
+  }
+
+  .nav-links li{
+    border:none;
+    padding:0;
+    margin-left:20px;
+  }
+
+  .menu{
+    display:none;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* PRODUCT SECTION */
+.container{
+  padding:40px 20px;
+  text-align:center;
 }
 
-.App-link {
-  color: #61dafb;
+.product-grid{
+  margin-top:30px;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:20px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.product{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+.product:hover{
+  transform:translateY(-5px);
+}
+
+.product button{
+  margin-top:10px;
+  padding:10px 15px;
+  background:black;
+  color:white;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+/* ===== DESKTOP GRID ===== */
+@media(min-width:768px){
+  .product-grid{
+    grid-template-columns:repeat(3, 1fr);
   }
-  to {
-    transform: rotate(360deg);
+}
+
+@media(min-width:1024px){
+  .product-grid{
+    grid-template-columns:repeat(4, 1fr);
   }
 }
